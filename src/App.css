@@ -1,0 +1,312 @@
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  font-family: 'Arial', sans-serif;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+.app-shell {
+  color-scheme: dark;
+  --page-bg: #101725;
+  --card-bg: #192437;
+  --item-bg: #202e44;
+  --text-color: #edf3fc;
+  --muted-color: #a7b5ca;
+  --border-color: #34445c;
+  --border-hover-color: #526b8f;
+  --input-bg: #121c2c;
+  --shadow-color: rgb(0 0 0 / 28%);
+  --page-overlay: rgb(16 23 37 / 55%);
+  --lamp-glow: rgb(255 220 140 / 0%);
+  --lamp-glow-position: center center;
+
+  box-sizing: border-box;
+  display: grid;
+  min-height: 100vh;
+  padding: 28px 16px;
+  place-items: center;
+  background-color: var(--page-bg);
+  background-image:
+    radial-gradient(ellipse 900px 700px at var(--lamp-glow-position), var(--lamp-glow), transparent 75%),
+    linear-gradient(var(--page-overlay), var(--page-overlay));
+  background-position: center, center;
+  background-size: cover, cover;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  color: var(--text-color);
+  transition: background-color 200ms ease, color 200ms ease;
+}
+
+.app-shell.lamp-on {
+  --lamp-glow: rgb(255 211 105 / 52%);
+}
+
+.app-layout {
+  width: 100%;
+  max-width: 600px;
+}
+
+.lamp-illustration {
+  position: relative;
+  display: block;
+  width: 180px;
+  height: 180px;
+  margin: 0 auto 6px;
+}
+
+.lamp-illustration img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: grayscale(0.45) brightness(0.9);
+  transition: filter 200ms ease, transform 200ms ease;
+}
+
+.lamp-rope {
+  position: absolute;
+  top: 37%;
+  left: 75%;
+  width: 28px;
+  height: 48px;
+  padding: 0;
+  transform: translateX(-50%);
+  border: 0;
+  background: transparent;
+  cursor: grab;
+  touch-action: manipulation;
+}
+
+.lamp-rope:active {
+  transform: translate(-50%, 4px);
+  cursor: grabbing;
+}
+
+.lamp-illustration.is-on img {
+  filter: brightness(1.3) sepia(0.35) drop-shadow(0 0 18px #facc15);
+  transform: rotate(-4deg);
+}
+
+.lamp-rope:focus-visible {
+  outline: 3px solid #8bb3ff;
+  outline-offset: 4px;
+}
+
+.App {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 600px;
+  margin: auto;
+  padding: clamp(24px, 5vw, 36px);
+  border: 1px solid var(--border-color);
+  border-radius: 22px;
+  background: var(--card-bg);
+  box-shadow: 0 20px 55px var(--shadow-color);
+  color: var(--text-color);
+  transition: background-color 200ms ease, border-color 200ms ease, box-shadow 200ms ease;
+}
+
+.app-shell.lamp-on .App {
+  box-shadow: 0 0 80px rgb(255 213 112 / 30%), 0 20px 55px var(--shadow-color);
+}
+
+.app-header {
+  margin-bottom: 26px;
+  text-align: center;
+}
+
+h1 {
+  margin: 0;
+  color: var(--text-color);
+  font-size: clamp(1.8rem, 5vw, 2.45rem);
+  font-weight: 750;
+  letter-spacing: -0.045em;
+  text-align: center;
+}
+
+.todo-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+}
+
+.todo-form .todo-input {
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0;
+}
+
+input[type="text"],
+input[type="date"] {
+  border: 1px solid var(--border-color);
+  border-radius: 11px;
+  background: var(--input-bg);
+  color: var(--text-color);
+  outline: none;
+  transition: border-color 160ms ease, box-shadow 160ms ease, background-color 200ms ease;
+}
+
+input[type="text"] {
+  min-width: 0;
+  padding: 12px 14px;
+}
+
+input[type="date"] {
+  width: 150px;
+  max-width: 42vw;
+  margin-left: 10px;
+  padding: 7px 8px;
+  color: var(--muted-color);
+  font-size: 0.85rem;
+}
+
+input[type="text"]:focus,
+input[type="date"]:focus {
+  border-color: #5487e8;
+  box-shadow: 0 0 0 3px rgb(84 135 232 / 18%);
+}
+
+.add-button {
+  min-width: 90px;
+  padding: 11px 18px;
+  border: 0;
+  border-radius: 10px;
+  background: #2563eb;
+  box-shadow: 0 4px 10px rgb(37 99 235 / 20%);
+  color: #ffffff;
+  cursor: pointer;
+  font-weight: 700;
+  transition: background-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+}
+
+.add-button:hover {
+  transform: translateY(-2px);
+  background: #3b82f6;
+  box-shadow: 0 7px 15px rgb(37 99 235 / 30%);
+}
+
+button:focus-visible {
+  outline: 3px solid #8bb3ff;
+  outline-offset: 3px;
+}
+
+ul {
+  display: grid;
+  gap: 8px;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 1rem;
+}
+
+.todo-item {
+  padding: 12px;
+  min-width: 0;
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  background: var(--item-bg);
+  cursor: grab;
+  transition: background-color 160ms ease, border-color 160ms ease;
+}
+
+.todo-item.is-dragging {
+  opacity: 0.45;
+  cursor: grabbing;
+}
+
+.todo-item:hover {
+  border-color: var(--border-hover-color);
+}
+
+.trash-dropzone {
+  box-sizing: border-box;
+  display: flex;
+  min-height: 104px;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 16px;
+  padding: 16px;
+  border: 2px dashed #e5484d;
+  border-radius: 16px;
+  background: rgb(229 72 77 / 9%);
+  color: var(--text-color);
+  font-weight: 700;
+  transition: background-color 160ms ease, border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+}
+
+.trash-dropzone img {
+  width: 60px;
+  height: 60px;
+}
+
+.trash-dropzone.is-ready {
+  transform: scale(1.02);
+  border-style: solid;
+  background: rgb(229 72 77 / 20%);
+  box-shadow: 0 0 0 4px rgb(229 72 77 / 14%);
+}
+
+.todo-details {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.todo-text {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  text-align: left;
+}
+
+.todo-text.is-completed {
+  color: var(--muted-color);
+  text-decoration: line-through;
+}
+
+.todo-checkbox {
+  width: 19px;
+  height: 19px;
+  flex-shrink: 0;
+  margin: 0 12px 0 0;
+  accent-color: #2563eb;
+  cursor: pointer;
+}
+
+@media (max-width: 460px) {
+  .todo-form {
+    gap: 8px;
+    padding: 8px 0;
+  }
+
+  .add-button {
+    min-width: 76px;
+    padding: 10px 12px;
+  }
+
+  .trash-dropzone {
+    gap: 10px;
+    padding: 12px;
+    font-size: 0.9rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
